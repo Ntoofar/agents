@@ -4,18 +4,27 @@
     "codex": {
       "destination": "~/.agents/skills",
       "skills": [
-        "skills/glab"
+        "skills/glab",
+        "skills/sophon-jira"
       ]
     },
     "claude-code": {
       "destination": "~/.claude/skills",
       "skills": [
-        "skills/glab"
+        "skills/glab",
+        "skills/sophon-jira"
       ]
     },
     "pi": {
       "destination": null,
       "skills": []
+    },
+    "agy": {
+      "destination": "~/.gemini/config/skills",
+      "skills": [
+        "skills/glab",
+        "skills/sophon-jira"
+      ]
     }
   }
 }

@@ -11,6 +11,7 @@ agents/
 ├── skills/<name>/       Authored or imported skills: one canonical copy
 │   ├── SKILL.md
 │   └── scripts/         Optional scripts, references/, and assets/
+├── tools/sophon-jira/   Optional uv-managed Jira CLI and mock tests
 ├── vendor/<repo>/       Third-party skill repositories, pinned submodules
 ├── manifest.json        Each agent's destination and selected skills
 ├── sources.json         Vendor URLs/commit locks and copied-skill provenance
@@ -34,7 +35,9 @@ aligned, and avoid duplicate skill names within an agent's selection.
 
 ## Select skills with manifest.json
 
-The checked-in manifest selects the imported `skills/glab` for Codex and Claude Code.
+Codex and Claude Code select `skills/glab` and `skills/sophon-jira`.
+Antigravity CLI (`agy`) selects only `skills/sophon-jira` in `~/.gemini/config/skills`.
+See [Antigravity skill discovery](https://antigravity.google/docs/skills/).
 Example configuration for additional skills after creating/importing them:
 
 ```json
@@ -113,6 +116,25 @@ discovery and invocation in the selected agents.
 These are local personal links. Cloud sessions need skills available within their
 checkout, not links to this machine's home.
 
+## Sophon Jira
+
+The [Jira CLI](tools/sophon-jira/README.md) uses uv. Skill distribution stays
+independent of Python. On a fresh Linux desktop with the CLI prerequisites,
+run these commands from the agents checkout.
+
+```sh
+make plan
+make jira-install
+make sync
+export PATH="$(uv tool dir --bin):$PATH"
+jira login --browser
+jira whoami
+```
+
+Review the plan before syncing. This links all selected skills, including glab.
+If you have the standalone installation, see the [migration notes](tools/sophon-jira/README.md#existing-installations)
+before running these commands. Keep each machine's login local.
+
 ## Lock vendor sources
 
 Keep unchanged upstream repositories as nested submodules under `vendor/`.
@@ -147,7 +169,7 @@ Retain upstream license and attribution files.
 
 ## Included third-party skill: glab
 
-Both configured agents select `skills/glab`, imported from
+Codex and Claude Code select `skills/glab`, imported from
 [gitlabhq/gitlabhq](https://github.com/gitlabhq/gitlabhq/tree/e3cb8a9fd23c4664b120b14468f77fd44dfdb45e/.claude/skills/glab)
 at commit `e3cb8a9fd23c4664b120b14468f77fd44dfdb45e`. Only the selected skill and
 upstream LICENSE are retained in this repository. `SKILL.md` is unchanged,

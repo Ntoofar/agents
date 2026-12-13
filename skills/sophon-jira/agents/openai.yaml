@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sophon Jira"
+  short_description: "Read and manage Transwarp Sophon Jira issues"
+  default_prompt: "Use $sophon-jira to summarize my open AIP issues."
