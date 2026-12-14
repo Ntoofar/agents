@@ -1,6 +1,13 @@
 ---
 name: remote-ops
-description: Reach the user's many SSH servers and Kubernetes clusters from this machine - run commands on a host with `tssh`, and list, switch or tunnel to k8s clusters with `sshkube` (alias `ssk`). Use when connecting to or running a command on a server over SSH, choosing among many hosts, using kubectl against one of several clusters, or opening/closing a cluster tunnel. Also use whenever the user says "tssh", "sshkube", "ssk", or the retired "sr"/"kcluster".
+description: >-
+  Reach the user's many SSH servers and Kubernetes clusters from this machine —
+  run commands on a host with `tssh`, and list, switch, or tunnel to k8s clusters
+  with `sshkube` (alias `ssk`). Use whenever a prompt refers to remote environments,
+  named hosts, or clusters (e.g. `sit`, `dev17`, `dev*`, `uat`, `staging`, `prod`),
+  asks to inspect remote services/pods/logs/status, connects or runs commands over SSH,
+  uses `kubectl` against a cluster, opens/closes cluster tunnels, or mentions `tssh`,
+  `sshkube`, or `ssk`.
 ---
 
 # remote-ops — `tssh` (servers) and `sshkube` (k8s clusters)
@@ -12,7 +19,6 @@ description: Reach the user's many SSH servers and Kubernetes clusters from this
   `~/workspace/knowl/toolkits/sshkube.sh`) runs k8s clusters over tssh tunnels.
   Run `sshkube help` for the full surface. **Do not read the source unless a
   command misbehaves.**
-- `sr` and `kcluster` are retired. Their hosts now live in `~/.ssh/config`.
 
 ## Golden rule: stay non-interactive
 
