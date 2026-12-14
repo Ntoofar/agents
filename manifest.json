@@ -4,14 +4,20 @@
     "codex": {
       "destination": "~/.agents/skills",
       "skills": [
+        "skills/frontend-mr",
         "skills/glab",
+        "skills/glab-mr",
+        "skills/remote-ops",
         "skills/sophon-jira"
       ]
     },
     "claude-code": {
       "destination": "~/.claude/skills",
       "skills": [
+        "skills/frontend-mr",
         "skills/glab",
+        "skills/glab-mr",
+        "skills/remote-ops",
         "skills/sophon-jira"
       ]
     },
@@ -22,7 +28,10 @@
     "agy": {
       "destination": "~/.gemini/config/skills",
       "skills": [
+        "skills/frontend-mr",
         "skills/glab",
+        "skills/glab-mr",
+        "skills/remote-ops",
         "skills/sophon-jira"
       ]
     }

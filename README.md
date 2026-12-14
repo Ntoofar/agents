@@ -35,8 +35,7 @@ aligned, and avoid duplicate skill names within an agent's selection.
 
 ## Select skills with manifest.json
 
-Codex and Claude Code select `skills/glab` and `skills/sophon-jira`.
-Antigravity CLI (`agy`) selects only `skills/sophon-jira` in `~/.gemini/config/skills`.
+Codex, Claude Code, and Antigravity CLI (`agy`, linked into `~/.gemini/config/skills`) select `skills/frontend-mr`, `skills/glab`, `skills/glab-mr`, `skills/remote-ops`, and `skills/sophon-jira`.
 See [Antigravity skill discovery](https://antigravity.google/docs/skills/).
 Example configuration for additional skills after creating/importing them:
 
